@@ -1,15 +1,26 @@
 {
-  "name": "react-example",
+  "name": "masseillan-global-digital",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
     "dev": "tsx server.ts",
+    "dev:server": "tsx server/src/index.ts",
+    "dev:client": "vite --config client/vite.config.ts",
     "build": "vite build",
+    "build:client": "vite build --config client/vite.config.ts",
+    "build:server": "tsc -p server/tsconfig.json --noEmit",
     "start": "NODE_ENV=production tsx server.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "lint:client": "tsc -p client/tsconfig.json --noEmit",
+    "lint:server": "tsc -p server/tsconfig.json --noEmit",
+    "test": "tsx --test src/shared/commerce.test.ts src/server/crypto.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -4,7 +4,7 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "module": "ESNext",
-    "types": ["vite/client"],
+    "types": ["vite/client", "node"],
     "lib": [
       "ES2022",
       "DOM",
@@ -17,12 +17,22 @@
     "allowJs": true,
     "jsx": "react-jsx",
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./client/src/*"],
+      "@client/*": ["./client/src/*"],
+      "@server/*": ["./server/src/*"],
+      "@shared/*": ["./src/shared/*"],
+      "@db/*": ["./src/db/*"]
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "exclude": ["dist"]
+  "include": [
+    "server.ts",
+    "vite.config.ts",
+    "client/src/**/*.ts",
+    "client/src/**/*.tsx",
+    "server/src/**/*.ts",
+    "src/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules", "client/node_modules", "server/node_modules"]
 }
